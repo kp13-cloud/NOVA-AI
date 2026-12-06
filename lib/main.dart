@@ -235,16 +235,14 @@ class _ChatScreenState extends State<ChatScreen> {
         titleSpacing: 16,
         title: Row(
           children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [purple, Color(0xFF36D6C2)],
-                ),
-                borderRadius: BorderRadius.circular(13),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(13),
+              child: Image.asset(
+                'assets/nova_icon.png',
+                width: 40,
+                height: 40,
+                fit: BoxFit.cover,
               ),
-              child: const Icon(Icons.auto_awesome, color: Colors.white),
             ),
             const SizedBox(width: 11),
             Column(
@@ -360,23 +358,11 @@ class _ChatScreenState extends State<ChatScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              width: 84,
-              height: 84,
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [purple, Color(0xFF32CBB9)],
-                ),
-                borderRadius: BorderRadius.circular(27),
-                boxShadow: [
-                  BoxShadow(
-                    color: purple.withOpacity(.25),
-                    blurRadius: 35,
-                  )
-                ],
-              ),
-              child: const Icon(Icons.auto_awesome,
-                  size: 42, color: Colors.white),
+            Image.asset(
+              'assets/nova_logo_full.png',
+              width: 230,
+              height: 120,
+              fit: BoxFit.contain,
             ),
             const SizedBox(height: 25),
             const Text(
@@ -450,7 +436,12 @@ class _ChatScreenState extends State<ChatScreen> {
                 padding: EdgeInsets.only(bottom: 8),
                 child: Row(
                   children: [
-                    Icon(Icons.auto_awesome, size: 14, color: purple),
+                    Image.asset(
+                      'assets/nova_icon.png',
+                      width: 16,
+                      height: 16,
+                      fit: BoxFit.contain,
+                    ),
                     SizedBox(width: 6),
                     Text('NOVA AI',
                         style: TextStyle(

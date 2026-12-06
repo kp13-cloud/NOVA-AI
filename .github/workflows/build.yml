@@ -41,6 +41,9 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Generate Nova launcher icon
+        run: dart run flutter_launcher_icons
+
       - name: Build ARM64 APK
         run: |
           flutter build apk --release \
