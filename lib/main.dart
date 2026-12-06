@@ -134,7 +134,7 @@ class _ChatScreenState extends State<ChatScreen> {
   Future<String> askAI(String prompt) async {
     final uri = Uri.parse(
       'https://generativelanguage.googleapis.com/v1beta/'
-      'models/gemini-2.5-flash:generateContent',
+      'models/gemini-3.5-flash-lite:generateContent',
     );
 
     final response = await http.post(
