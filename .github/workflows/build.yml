@@ -27,19 +27,32 @@ jobs:
 
       - name: Generate Android project
         run: |
-          flutter create --project-name nova_ai \
-            --platforms android /tmp/nova_scaffold
-          cp -r /tmp/nova_scaffold/android ./android
+          flutter create \
+            --project-name nova_ai \
+            --org com.krishan.nova \
+            --platforms android \
+            .
 
       - name: Add Internet permission
         run: |
-          sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET" \/><application/' android/app/src/main/AndroidManifest.xml
+          sed -i '/<manifest/a\    <uses-permission android:name="android.permission.INTERNET" />' \
+          android/app/src/main/AndroidManifest.xml
 
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Build APK
-        run: flutter build apk --release
+      - name: Build ARM64 APK
+        run: |
+          flutter build apk --release \
+            --target-platform android-arm64
+
+      - name: Verify APK
+        run: |
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          test -s "$APK"
+          file "$APK"
+          unzip -t "$APK"
+          sha256sum "$APK"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
